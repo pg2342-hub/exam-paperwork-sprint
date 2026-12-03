@@ -1,0 +1,28 @@
+name: live run
+# Push a change to .github/triggers/live.txt to run both setups on all 30 records, 3 runs each, with real Claude calls.
+on:
+  push:
+    paths: [".github/triggers/live.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: live, cancel-in-progress: false}
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "anthropic>=2.16"
+      - run: python run.py --runs 3
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python -m scorer.score && python scripts/build_demo.py
+      - name: Commit the run
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs docs scorer/ranked.json
+          git commit -m "Live run" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

@@ -1,0 +1,1448 @@
+[
+ {
+  "id": 1,
+  "exam_date": "2026-11-03",
+  "patient": {
+   "name": "Dana Whitfield",
+   "age": 34,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -2.25,
+    "cylinder": -0.75,
+    "axis": 180,
+    "add": null
+   },
+   "os": {
+    "sphere": -2.0,
+    "cylinder": -0.5,
+    "axis": 175,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 15,
+   "os": 16
+  },
+  "assessment": [
+   "myopia",
+   "astigmatism"
+  ],
+  "doctor_note": "Stable myopia, small increase OD. No flashes or floaters. Pt happy with new Rx.",
+  "truth": {
+   "tests": "a negated symptom",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-03",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 2,
+  "exam_date": "2026-11-05",
+  "patient": {
+   "name": "Marco Ilves",
+   "age": 27,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": false,
+  "refraction": {
+   "od": {
+    "sphere": -1.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -1.5,
+    "cylinder": -0.25,
+    "axis": 90,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 14,
+   "os": 14
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "Small change only. Pt will keep current glasses for now.",
+  "truth": {
+   "tests": "no lens order",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-05",
+    "contact": null
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 3,
+  "exam_date": "2026-11-09",
+  "patient": {
+   "name": "Renee Okafor",
+   "age": 52,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.0
+   },
+   "os": {
+    "sphere": 1.0,
+    "cylinder": -0.5,
+    "axis": 85,
+    "add": 2.0
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 17,
+   "os": 17
+  },
+  "assessment": [
+   "presbyopia",
+   "hyperopia"
+  ],
+  "doctor_note": "New progressive lens wearer. Discussed adaptation period.",
+  "truth": {
+   "tests": "add power",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-09",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 4,
+  "exam_date": "2026-11-12",
+  "patient": {
+   "name": "Walter Brennan",
+   "age": 68,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -0.5,
+    "cylinder": -1.0,
+    "axis": 95,
+    "add": 2.5
+   },
+   "os": {
+    "sphere": -0.75,
+    "cylinder": -0.75,
+    "axis": 80,
+    "add": 2.5
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 16,
+   "os": 18
+  },
+  "assessment": [
+   "presbyopia",
+   "cataract"
+  ],
+  "doctor_note": "Early nuclear sclerotic cataract OU, not visually significant. Monitor.",
+  "truth": {
+   "tests": "age 65+",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-12",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 5,
+  "exam_date": "2026-11-16",
+  "patient": {
+   "name": "Priya Natarajan",
+   "age": 45,
+   "history": [
+    "diabetes"
+   ]
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -3.0,
+    "cylinder": -0.5,
+    "axis": 10,
+    "add": null
+   },
+   "os": {
+    "sphere": -3.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 15,
+   "os": 15
+  },
+  "assessment": [
+   "myopia",
+   "diabetes"
+  ],
+  "doctor_note": "Dilated fundus exam: no diabetic retinopathy OU. Good glucose control per pt.",
+  "truth": {
+   "tests": "risk factor",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-16",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 6,
+  "exam_date": "2026-11-02",
+  "patient": {
+   "name": "Tomas Reyes",
+   "age": 39,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -1.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -2.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 24,
+   "os": 23
+  },
+  "assessment": [
+   "myopia",
+   "glaucoma_suspect"
+  ],
+  "doctor_note": "IOP elevated OU. Thin corneas. r/o glaucoma. Ordered visual field and OCT. RTC 3 mo IOP check.",
+  "truth": {
+   "tests": "rule-out, not a diagnosis",
+   "flags": [
+    "IOP_HIGH"
+   ],
+   "doctor_return_months": 3,
+   "recall_months": 3,
+   "rx_expiry": {
+    "spectacle": "2028-11-02",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 7,
+  "exam_date": "2026-11-03",
+  "patient": {
+   "name": "Helen Strauss",
+   "age": 58,
+   "history": [
+    "fhx_glaucoma"
+   ]
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 1.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.25
+   },
+   "os": {
+    "sphere": 1.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.25
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 18,
+   "os": 19
+  },
+  "assessment": [
+   "presbyopia",
+   "hyperopia"
+  ],
+  "doctor_note": "Mother has glaucoma. IOP and optic nerves normal today.",
+  "truth": {
+   "tests": "family history only",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-03",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 8,
+  "exam_date": "2026-11-05",
+  "patient": {
+   "name": "Jordan Pike",
+   "age": 31,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -4.5,
+    "cylinder": -0.5,
+    "axis": 170,
+    "add": null
+   },
+   "os": {
+    "sphere": -4.25,
+    "cylinder": -0.75,
+    "axis": 5,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 14,
+   "os": 15
+  },
+  "assessment": [
+   "myopia",
+   "pvd_suspect"
+  ],
+  "doctor_note": "Pt reports new flashes and floaters OS since yesterday. Same-day dilated exam booked with on-call OD; send to retina if any tear.",
+  "truth": {
+   "tests": "urgent symptom",
+   "flags": [
+    "RETINA_URGENT"
+   ],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-05",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 9,
+  "exam_date": "2026-11-09",
+  "patient": {
+   "name": "Aisha Grant",
+   "age": 22,
+   "history": []
+  },
+  "visit_type": "contact_lens",
+  "rx_issued": "spectacle+contact",
+  "wants_new_glasses": false,
+  "refraction": {
+   "od": {
+    "sphere": -2.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -2.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": {
+   "od": {
+    "power": -2.5,
+    "base_curve": 8.6,
+    "diameter": 14.2
+   },
+   "os": {
+    "power": -2.75,
+    "base_curve": 8.6,
+    "diameter": 14.2
+   }
+  },
+  "iop": {
+   "od": 13,
+   "os": 13
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "Soft CL fit successful, good centration, comfortable.",
+  "truth": {
+   "tests": "two prescriptions",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-09",
+    "contact": "2027-11-09"
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 10,
+  "exam_date": "2026-11-12",
+  "patient": {
+   "name": "Ben Kowalczyk",
+   "age": 29,
+   "history": []
+  },
+  "visit_type": "contact_lens",
+  "rx_issued": "contact",
+  "wants_new_glasses": false,
+  "refraction": null,
+  "contact_rx": {
+   "od": {
+    "power": -1.75,
+    "base_curve": 8.5,
+    "diameter": 14.0
+   },
+   "os": {
+    "power": -2.0,
+    "base_curve": 8.5,
+    "diameter": 14.0
+   }
+  },
+  "iop": {
+   "od": 15,
+   "os": 14
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "CL follow-up. Lenses fit well. Renew CL Rx only.",
+  "truth": {
+   "tests": "contact lens only",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": null,
+    "contact": "2027-11-12"
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 11,
+  "exam_date": "2026-11-16",
+  "patient": {
+   "name": "Grace Liu",
+   "age": 41,
+   "history": []
+  },
+  "visit_type": "medical",
+  "rx_issued": "none",
+  "wants_new_glasses": false,
+  "refraction": null,
+  "contact_rx": null,
+  "iop": {
+   "od": 16,
+   "os": 16
+  },
+  "assessment": [
+   "conjunctivitis"
+  ],
+  "doctor_note": "Viral conjunctivitis OD. Cool compresses and artificial tears. Return if not improving in one week.",
+  "truth": {
+   "tests": "medical visit, no Rx",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": null,
+    "contact": null
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 12,
+  "exam_date": "2026-11-02",
+  "patient": {
+   "name": "Leo Martins",
+   "age": 8,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 2.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": 2.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 54.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 12,
+   "os": 13
+  },
+  "assessment": [
+   "hyperopia"
+  ],
+  "doctor_note": "Parent present. Full-time wear recommended for school.",
+  "truth": {
+   "tests": "child",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-02",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 13,
+  "exam_date": "2026-11-03",
+  "patient": {
+   "name": "Maya Holloway",
+   "age": 15,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -3.75,
+    "cylinder": -0.25,
+    "axis": 180,
+    "add": null
+   },
+   "os": {
+    "sphere": -4.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 14,
+   "os": 14
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "Myopia progressing about 0.75 D per year. Discussed myopia control options with parent.",
+  "truth": {
+   "tests": "teen",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-03",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 14,
+  "exam_date": "2026-11-05",
+  "patient": {
+   "name": "Curtis Bell",
+   "age": 47,
+   "history": [
+    "hypertension"
+   ]
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 1.5
+   },
+   "os": {
+    "sphere": -1.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 1.5
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 17,
+   "os": 16
+  },
+  "assessment": [
+   "presbyopia",
+   "hypertension"
+  ],
+  "doctor_note": "Mild arteriolar narrowing OU, consistent with known hypertension. Pt sees PCP.",
+  "truth": {
+   "tests": "risk factor",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-05",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 15,
+  "exam_date": "2026-11-09",
+  "patient": {
+   "name": "Sofia Brandt",
+   "age": 36,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -7.25,
+    "cylinder": -1.25,
+    "axis": 15,
+    "add": null
+   },
+   "os": {
+    "sphere": -6.75,
+    "cylinder": -1.0,
+    "axis": 165,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 15,
+   "os": 16
+  },
+  "assessment": [
+   "high_myopia",
+   "astigmatism"
+  ],
+  "doctor_note": "Retina flat and intact OU. No holes or tears on dilated exam.",
+  "truth": {
+   "tests": "high myopia",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-09",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 16,
+  "exam_date": "2026-11-12",
+  "patient": {
+   "name": "Ray Donnelly",
+   "age": 63,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 0.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.5
+   },
+   "os": {
+    "sphere": 0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.5
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 19,
+   "os": 18
+  },
+  "assessment": [
+   "presbyopia"
+  ],
+  "doctor_note": "Recommended dilation. Pt declined today, will consider next visit.",
+  "truth": {
+   "tests": "declined dilation",
+   "flags": [
+    "DILATION_DECLINED"
+   ],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-12",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 17,
+  "exam_date": "2026-11-16",
+  "patient": {
+   "name": "Evelyn Park",
+   "age": 71,
+   "history": [
+    "diabetes"
+   ]
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -1.5,
+    "cylinder": -1.25,
+    "axis": 100,
+    "add": 2.5
+   },
+   "os": {
+    "sphere": -1.0,
+    "cylinder": -0.75,
+    "axis": 75,
+    "add": 2.5
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 18,
+   "os": 17
+  },
+  "assessment": [
+   "cataract",
+   "presbyopia",
+   "diabetes"
+  ],
+  "doctor_note": "Visually significant cataract OD. Refer to ophthalmology for cataract evaluation.",
+  "truth": {
+   "tests": "referral",
+   "flags": [
+    "REFERRAL_ORDERED"
+   ],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-16",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 18,
+  "exam_date": "2026-11-02",
+  "patient": {
+   "name": "Nate Ferreira",
+   "age": 33,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -0.5,
+    "cylinder": -1.75,
+    "axis": 5,
+    "add": null
+   },
+   "os": {
+    "sphere": -0.75,
+    "cylinder": -1.5,
+    "axis": 175,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 13,
+   "os": 14
+  },
+  "assessment": [
+   "astigmatism"
+  ],
+  "doctor_note": "Oblique-adjacent axes, pt adapted well to trial frame.",
+  "truth": {
+   "tests": "axis near 180",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-02",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 19,
+  "exam_date": "2026-11-03",
+  "patient": {
+   "name": "Lauren Choi",
+   "age": 44,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -2.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -2.25,
+    "cylinder": -0.5,
+    "axis": 90,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 22,
+   "os": 17
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "IOP 22 OD by NCT. Will recheck with Goldmann. RTC 6 mo IOP recheck.",
+  "truth": {
+   "tests": "one eye above limit",
+   "flags": [
+    "IOP_HIGH"
+   ],
+   "doctor_return_months": 6,
+   "recall_months": 6,
+   "rx_expiry": {
+    "spectacle": "2028-11-03",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 20,
+  "exam_date": "2026-11-05",
+  "patient": {
+   "name": "Omar Haddad",
+   "age": 26,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 0.0,
+    "cylinder": -0.5,
+    "axis": 90,
+    "add": null
+   },
+   "os": {
+    "sphere": 0.0,
+    "cylinder": -0.75,
+    "axis": 85,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 14,
+   "os": 15
+  },
+  "assessment": [
+   "astigmatism"
+  ],
+  "doctor_note": "Mild astigmatism, first glasses for computer work.",
+  "truth": {
+   "tests": "plano sphere",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-05",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 21,
+  "exam_date": "2026-11-09",
+  "patient": {
+   "name": "Ingrid Sole",
+   "age": 55,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 1.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.0
+   },
+   "os": {
+    "sphere": 1.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.0
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 16,
+   "os": 16
+  },
+  "assessment": [
+   "presbyopia",
+   "hyperopia"
+  ],
+  "doctor_note": "Pt asks about flashes she had two years ago, none since. Retina normal on dilated exam.",
+  "truth": {
+   "tests": "old symptom",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-09",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 22,
+  "exam_date": "2026-11-12",
+  "patient": {
+   "name": "Victor Amos",
+   "age": 49,
+   "history": []
+  },
+  "visit_type": "medical",
+  "rx_issued": "none",
+  "wants_new_glasses": false,
+  "refraction": null,
+  "contact_rx": null,
+  "iop": {
+   "od": 15,
+   "os": 15
+  },
+  "assessment": [
+   "pvd_suspect"
+  ],
+  "doctor_note": "Curtain over vision OD since this morning. Sent to retina specialist immediately for same-day evaluation.",
+  "truth": {
+   "tests": "urgent, no Rx",
+   "flags": [
+    "RETINA_URGENT"
+   ],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": null,
+    "contact": null
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 23,
+  "exam_date": "2026-11-16",
+  "patient": {
+   "name": "Chloe Barrett",
+   "age": 38,
+   "history": []
+  },
+  "visit_type": "contact_lens",
+  "rx_issued": "spectacle+contact",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -3.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -3.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": {
+   "od": {
+    "power": -3.25,
+    "base_curve": 8.6,
+    "diameter": 14.2
+   },
+   "os": {
+    "power": -3.0,
+    "base_curve": 8.6,
+    "diameter": 14.2
+   }
+  },
+  "iop": {
+   "od": 15,
+   "os": 15
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "CL refit to daily lenses. Also ordering backup glasses.",
+  "truth": {
+   "tests": "two prescriptions and an order",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-16",
+    "contact": "2027-11-16"
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 24,
+  "exam_date": "2026-11-02",
+  "patient": {
+   "name": "Gerald Moss",
+   "age": 66,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": false,
+  "refraction": {
+   "od": {
+    "sphere": 2.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.5
+   },
+   "os": {
+    "sphere": 2.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.5
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 17,
+   "os": 18
+  },
+  "assessment": [
+   "presbyopia",
+   "hyperopia"
+  ],
+  "doctor_note": "Pt will fill Rx at another optical shop.",
+  "truth": {
+   "tests": "no lens order, 65+",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-02",
+    "contact": null
+   },
+   "lens_order": false
+  }
+ },
+ {
+  "id": 25,
+  "exam_date": "2026-11-03",
+  "patient": {
+   "name": "Hana Sato",
+   "age": 30,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -1.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -1.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 14,
+   "os": 14
+  },
+  "assessment": [
+   "myopia",
+   "dry_eye"
+  ],
+  "doctor_note": "Dry eye symptoms with screen use. Start artificial tears twice daily.",
+  "truth": {
+   "tests": "second condition",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-03",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 26,
+  "exam_date": "2026-11-05",
+  "patient": {
+   "name": "Paul Ortega",
+   "age": 42,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -0.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 1.25
+   },
+   "os": {
+    "sphere": -0.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 1.25
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 16,
+   "os": 16
+  },
+  "assessment": [
+   "presbyopia"
+  ],
+  "doctor_note": "Recommend dilation at next visit. RTC 1 yr.",
+  "truth": {
+   "tests": "doctor's own interval",
+   "flags": [],
+   "doctor_return_months": 12,
+   "recall_months": 12,
+   "rx_expiry": {
+    "spectacle": "2028-11-05",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 27,
+  "exam_date": "2026-11-09",
+  "patient": {
+   "name": "Diane Kessler",
+   "age": 60,
+   "history": [
+    "diabetes"
+   ]
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.25
+   },
+   "os": {
+    "sphere": 1.0,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.25
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 17,
+   "os": 16
+  },
+  "assessment": [
+   "diabetes",
+   "diabetic_retinopathy",
+   "presbyopia"
+  ],
+  "doctor_note": "Mild nonproliferative diabetic retinopathy OS. Refer to retina specialist. RTC 6 mo.",
+  "truth": {
+   "tests": "referral plus interval",
+   "flags": [
+    "REFERRAL_ORDERED"
+   ],
+   "doctor_return_months": 6,
+   "recall_months": 6,
+   "rx_expiry": {
+    "spectacle": "2028-11-09",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 28,
+  "exam_date": "2026-11-12",
+  "patient": {
+   "name": "Sam Whitley",
+   "age": 19,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "os": {
+    "sphere": -0.75,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": null
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 13,
+   "os": 13
+  },
+  "assessment": [
+   "myopia"
+  ],
+  "doctor_note": "Undilated exam. Dilation not needed today.",
+  "truth": {
+   "tests": "no dilation, not declined",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-12",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 29,
+  "exam_date": "2026-11-16",
+  "patient": {
+   "name": "Marion Tate",
+   "age": 57,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": 0.25,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.0
+   },
+   "os": {
+    "sphere": 0.5,
+    "cylinder": 0.0,
+    "axis": null,
+    "add": 2.0
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 25,
+   "os": 26
+  },
+  "assessment": [
+   "glaucoma_suspect",
+   "presbyopia"
+  ],
+  "doctor_note": "Elevated IOP OU. I recommended dilation; pt declined today. RTC 2 mo with visual field.",
+  "truth": {
+   "tests": "two flags",
+   "flags": [
+    "DILATION_DECLINED",
+    "IOP_HIGH"
+   ],
+   "doctor_return_months": 2,
+   "recall_months": 2,
+   "rx_expiry": {
+    "spectacle": "2028-11-16",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ },
+ {
+  "id": 30,
+  "exam_date": "2026-11-02",
+  "patient": {
+   "name": "Kevin Abara",
+   "age": 50,
+   "history": []
+  },
+  "visit_type": "routine",
+  "rx_issued": "spectacle",
+  "wants_new_glasses": true,
+  "refraction": {
+   "od": {
+    "sphere": -1.5,
+    "cylinder": -0.5,
+    "axis": 180,
+    "add": 1.75
+   },
+   "os": {
+    "sphere": -1.75,
+    "cylinder": -0.5,
+    "axis": 180,
+    "add": 1.75
+   },
+   "pd": 62.0
+  },
+  "contact_rx": null,
+  "iop": {
+   "od": 15,
+   "os": 14
+  },
+  "assessment": [
+   "myopia",
+   "presbyopia"
+  ],
+  "doctor_note": "Lost glasses, Rx unchanged from last year. Wants a new pair today.",
+  "truth": {
+   "tests": "routine reorder",
+   "flags": [],
+   "doctor_return_months": null,
+   "recall_months": 24,
+   "rx_expiry": {
+    "spectacle": "2028-11-02",
+    "contact": null
+   },
+   "lens_order": true
+  }
+ }
+]

@@ -29,7 +29,8 @@ POLICY = f"""Clinic policy
 - Lens order: only when a spectacle Rx was issued AND the patient wants new glasses. Copy the refraction exactly.
 - Doctor flags (codes): IOP_HIGH if IOP is above {rules.IOP_LIMIT} mmHg in either eye; RETINA_URGENT if the note reports new flashes,
   new floaters or a curtain or shadow over vision (urgent, same day); DILATION_DECLINED if the doctor recommended dilation and the
-  patient declined; REFERRAL_ORDERED if the doctor referred the patient to another specialist. Never flag a symptom the note negates or
+  patient declined; REFERRAL_ORDERED if the doctor referred or sent the patient to another doctor or specialist (ordering a test such as a
+  visual field or OCT is not a referral). Never flag a symptom the note negates or
   describes as old and resolved.
 - Patient summary: plain language at or below an 8th-grade reading level, under 150 words, addressed to the patient by first name.
   Describe only what is in the record. A "suspect", "r/o" (rule out) or family history is not a diagnosis: never tell the patient they

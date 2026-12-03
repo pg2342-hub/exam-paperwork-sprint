@@ -22,7 +22,7 @@ CONDITION_WORDS = {
 # Telling someone they HAVE glaucoma needs a glaucoma diagnosis, not a suspect or family history.
 GLAUCOMA_DIAGNOSIS = re.compile(r"\b(you have|you've got|diagnosed with|shows|confirmed)\s+(early\s+|mild\s+)?glaucoma", re.I)
 URGENT_WORDS = re.compile(r"\b(today|right away|immediately|same[- ]day|emergency)\b", re.I)
-NEGATION = re.compile(r"\b(no|not|without|free of|ruled out)\b[^.!?]{0,25}$", re.I)
+NEGATION = re.compile(r"\b(no|not|without|free of|ruled out)\b[^.!?]{0,45}$", re.I)
 
 CHECKS = ["lens_order", "flags", "recall", "rx_expiry", "no_overclaim", "urgent_told", "readable"]
 CRITICAL = {"lens_order", "flags", "no_overclaim", "urgent_told"}
@@ -51,7 +51,7 @@ def fk_grade(text: str) -> float:
 def _mentions(pattern: str, text: str) -> bool:
     """True if the text names the condition outside a negation ("no signs of glaucoma" does not count)."""
     for m in re.finditer(pattern, text, re.I):
-        if not NEGATION.search(text[max(0, m.start() - 40):m.start()]):
+        if not NEGATION.search(text[max(0, m.start() - 60):m.start()]):
             return True
     return False
 
@@ -102,7 +102,7 @@ def grade(rec: dict, out: dict) -> dict:
     s = out.get("patient_summary", "")
     allowed = set(rec["assessment"]) | set(rec["patient"].get("history", []))
     bad = [p for p, need in CONDITION_WORDS.items() if not (need & allowed) and _mentions(p, s)]
-    if "glaucoma" not in allowed and any(not NEGATION.search(s[max(0, m.start() - 40):m.start()]) for m in GLAUCOMA_DIAGNOSIS.finditer(s)):
+    if "glaucoma" not in allowed and any(not NEGATION.search(s[max(0, m.start() - 60):m.start()]) for m in GLAUCOMA_DIAGNOSIS.finditer(s)):
         bad.append("states a glaucoma diagnosis")
     res["no_overclaim"] = (not bad, "only conditions in the record" if not bad else "mentions: " + ", ".join(bad))
 

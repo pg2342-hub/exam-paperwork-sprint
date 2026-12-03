@@ -1,1 +1,1 @@
-cheaper model check model=claude-haiku-5-5
+after referral fix model=claude-opus-5-5

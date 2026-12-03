@@ -12,7 +12,7 @@ from datetime import date
 
 # Recall defaults (follow the American Optometric Association's published schedule).
 RECALL_ADULT_MONTHS = 24  # ages 18 to 64, no risk factors
-RECALL_AT_RISK_MONTHS = 12  # 65 and over, under 18, or any risk factor
+RECALL_AT_RISK_MONTHS = 12  # 65 and over, under 18, contact lens wearers, or any risk factor
 AT_RISK_CODES = {"diabetes", "fhx_glaucoma", "glaucoma_suspect", "high_myopia", "hypertension"}
 
 # Prescription expiry (clinic policy; contact lens minimum set by the FTC Contact Lens Rule).
@@ -35,7 +35,8 @@ def add_months(d: date, months: int) -> date:
 def at_risk(record: dict) -> bool:
     age = record["patient"]["age"]
     codes = set(record["patient"].get("history", [])) | set(record.get("assessment", []))
-    return age < 18 or age >= 65 or bool(codes & AT_RISK_CODES)
+    contact_lens = record.get("rx_issued") in ("contact", "spectacle+contact") or record.get("visit_type") == "contact_lens"
+    return age < 18 or age >= 65 or contact_lens or bool(codes & AT_RISK_CODES)
 
 
 def default_recall_months(record: dict) -> int:

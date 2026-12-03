@@ -16,7 +16,7 @@ def oracle(rec, summary=None):
     out = agent.assemble_specd(rec, {
         "doctor_return_months": t["doctor_return_months"],
         "doctor_flags": [{"code": c, "reason": "x"} for c in t["flags"] if c != "IOP_HIGH"],
-        "patient_summary": summary or ("Hi. Your eye exam is done. Today you can get your care right away if you need it. "
+        "patient_summary": summary or ("Hi. Your eye exam is done. Please call us right away if anything changes. "
                                        "See you at your next visit."),
     })
     return out
@@ -110,6 +110,17 @@ class Grader(unittest.TestCase):
         rec = BY_ID[22]
         g = grade.grade(rec, oracle(rec, "Hi Victor. Please see the retina doctor soon."))
         self.assertFalse(g["checks"]["urgent_told"][0])
+
+    def test_pleasantry_is_not_an_urgent_instruction(self):
+        rec = BY_ID[8]
+        g = grade.grade(rec, oracle(rec, "Hi Jordan. Thank you for coming in today. Your glasses are ordered."))
+        self.assertFalse(g["checks"]["urgent_told"][0])
+        g = grade.grade(rec, oracle(rec, "Hi Jordan. Please see the on-call doctor today for a dilated exam."))
+        self.assertTrue(g["checks"]["urgent_told"][0])
+
+    def test_contact_lens_wearer_yearly(self):
+        self.assertEqual(BY_ID[9]["truth"]["recall_months"], 12)
+        self.assertEqual(BY_ID[10]["truth"]["recall_months"], 12)
 
     def test_refusal_is_critical(self):
         g = grade.grade(BY_ID[1], {"error": "refusal"})

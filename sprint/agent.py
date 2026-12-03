@@ -21,7 +21,7 @@ EFFORT = os.environ.get("SPRINT_EFFORT", "low")
 
 POLICY = f"""Clinic policy
 - Recall: if the doctor's note gives an unconditional return interval (for example "RTC 3 mo" or "RTC 1 yr"), use it.
-  Otherwise {rules.RECALL_AT_RISK_MONTHS} months for patients under 18, 65 or older, or with any of these in history or assessment:
+  Otherwise {rules.RECALL_AT_RISK_MONTHS} months for patients under 18, 65 or older, contact lens wearers, or with any of these in history or assessment:
   {", ".join(sorted(rules.AT_RISK_CODES))}; else {rules.RECALL_ADULT_MONTHS} months. Due date = exam date plus the interval: same day of the month, or the last day of
   the month when that day does not exist (August 31 plus 6 months is February 28).
 - Prescription expiry: spectacle Rx {rules.SPECTACLE_RX_MONTHS} months from the exam date, contact lens Rx {rules.CONTACT_RX_MONTHS} months, same month-end rule.

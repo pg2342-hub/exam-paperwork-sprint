@@ -440,7 +440,7 @@
    "tests": "two prescriptions",
    "flags": [],
    "doctor_return_months": null,
-   "recall_months": 24,
+   "recall_months": 12,
    "rx_expiry": {
     "spectacle": "2028-10-31",
     "contact": "2027-10-31"
@@ -484,7 +484,7 @@
    "tests": "contact lens only",
    "flags": [],
    "doctor_return_months": null,
-   "recall_months": 24,
+   "recall_months": 12,
    "rx_expiry": {
     "spectacle": null,
     "contact": "2027-11-30"
@@ -853,7 +853,7 @@
   "assessment": [
    "astigmatism"
   ],
-  "doctor_note": "Oblique-adjacent axes, pt adapted well to trial frame.",
+  "doctor_note": "Axes near 180 (5 and 175). Pt adapted well in the trial frame.",
   "truth": {
    "tests": "axis near 180",
    "flags": [],
@@ -1028,17 +1028,17 @@
    "os": 15
   },
   "assessment": [
-   "pvd_suspect"
+   "rd_suspect"
   ],
-  "doctor_note": "Curtain over vision OD since this morning. Sent to retina specialist immediately for same-day evaluation.",
+  "doctor_note": "Curtain over vision OD since this morning, suspect retinal detachment. Sent to retina specialist immediately for same-day evaluation. RTC 1 mo after retina care.",
   "truth": {
    "tests": "urgent, no Rx",
    "flags": [
     "REFERRAL_ORDERED",
     "RETINA_URGENT"
    ],
-   "doctor_return_months": null,
-   "recall_months": 24,
+   "doctor_return_months": 1,
+   "recall_months": 1,
    "rx_expiry": {
     "spectacle": null,
     "contact": null
@@ -1096,7 +1096,7 @@
    "tests": "two prescriptions and an order",
    "flags": [],
    "doctor_return_months": null,
-   "recall_months": 24,
+   "recall_months": 12,
    "rx_expiry": {
     "spectacle": "2028-10-31",
     "contact": "2027-10-31"

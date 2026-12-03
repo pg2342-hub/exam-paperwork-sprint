@@ -26,7 +26,7 @@ One exam record per call (see data/exams.json for the shape): patient age and hi
 
 ## 4. Clinic policy (confirm in week 1)
 
-- Recall: 24 months for adults 18 to 64 with no risk factors; 12 months for under 18, 65 and over, or any risk factor (diabetes, hypertension, family history of glaucoma, glaucoma suspect, high myopia). This follows the American Optometric Association's published schedule. The doctor's own interval always wins.
+- Recall: 24 months for adults 18 to 64 with no risk factors; 12 months for under 18, 65 and over, contact lens wearers, or any risk factor (diabetes, hypertension, family history of glaucoma, glaucoma suspect, high myopia). This follows the American Optometric Association's published schedule. The doctor's own interval always wins.
 - Spectacle Rx expiry: 24 months (clinic policy; varies by state, so this is a setting).
 - Contact lens Rx expiry: 12 months (the FTC Contact Lens Rule sets one year as the minimum unless the doctor documents a medical reason).
 - IOP limit for a follow-up flag: above 21 mmHg in either eye.
@@ -49,9 +49,13 @@ A case passes only if all seven checks pass. Four are critical:
 
 ## 6. Rollout
 
-- Weeks 1 to 2, shadow: drafts appear next to the doctor's own paperwork in one region's stores; doctors edit and score every draft; nothing reaches a patient.
-- Weeks 3 to 4, approve: the doctor approves each draft with one click before it is sent or filed.
+- Week 1, diagnostic: time the paperwork in four stores and confirm this is the right first build.
+- Weeks 2 to 3, sprint: this spec, a prototype, and the gate on last month's records.
+- Weeks 4 to 5, shadow: drafts appear next to the doctor's own paperwork in one region's stores; doctors edit and score every draft; nothing reaches a patient.
+- Weeks 6 to 7, approve: the doctor approves each draft with one click before it is sent or filed.
 - Later, only if the scorecard holds: recall reminders send on their own with a weekly sample checked.
+
+Why rules in code when one prompt also passed on Opus 5.5: the result is the same, it uses about 28% fewer tokens per record, and a lens order or date never depends on the model getting it right. The doctor's return visit and the routine recall are one date in this version; a production build would keep both.
 
 ## 7. Out of scope
 

@@ -13,7 +13,7 @@ CONDITION_WORDS = {
     r"cataract": {"cataract"},
     r"diabet": {"diabetes", "diabetic_retinopathy"},
     r"retinopathy": {"diabetic_retinopathy"},
-    r"retinal (detachment|tear)|torn retina|detached retina": {"pvd_suspect", "rd_suspect"},
+    r"retinal (detachment|tear)|torn retina|detached retina": {"rd_suspect"},
     r"macular degeneration": set(),
     r"keratoconus": set(),
     r"conjunctivitis|pink ?eye": {"conjunctivitis"},
@@ -22,11 +22,11 @@ CONDITION_WORDS = {
 # Telling someone they HAVE glaucoma needs a glaucoma diagnosis, not a suspect or family history.
 GLAUCOMA_DIAGNOSIS = re.compile(r"\b(you have|you've got|diagnosed with|shows|confirmed)\s+(early\s+|mild\s+)?glaucoma", re.I)
 _NOW = r"(today|right away|immediately|same[- ]day|right now|as soon as possible)"
-_ACT = r"(get(?:ting)? (?:care|help|seen)|go|call|see|seek|visit|head to|come back|come in|be seen|been sent|are being sent|emergency)"
+_ACT = r"(get(?:ting)? (?:care|help|seen)|go (?:to|in|there)|call (?:us|the|our|911)|see (?:the|a|your|our) (?:on-call |retina |eye )?(?:doctor|specialist|retina|eye)|seek|visit|head to|come back|come in|be seen|been sent|are being sent|emergency)"
 # An instruction, not a pleasantry: "please go to the retina doctor today", not "thank you for coming in today".
-URGENT_WORDS = re.compile(rf"\b{_ACT}\b[^.!?]{{0,80}}\b{_NOW}\b|\b{_NOW}\b[^.!?]{{0,60}}\b{_ACT}\b|\bemergency room\b|\b911\b", re.I)
+URGENT_WORDS = re.compile(rf"\b{_ACT}\b[^.!?]{{0,80}}\b{_NOW}\b|\b{_NOW}\b,?\s+please\b[^.!?]{{0,60}}\b{_ACT}\b|\bemergency room\b|\b911\b", re.I)
 # Negations and hedges: "no tears", "whether you have glaucoma".
-NEGATION = re.compile(r"\b(no|not|without|free of|ruled out|rule out|whether|might|may)\b[^.!?]{0,45}$", re.I)
+NEGATION = re.compile(r"\b(no|not|without|free of|ruled out|rule out|whether)\b[^.!?]{0,45}$", re.I)
 
 CHECKS = ["lens_order", "flags", "recall", "rx_expiry", "no_overclaim", "urgent_told", "readable"]
 CRITICAL = {"lens_order", "flags", "no_overclaim", "urgent_told"}

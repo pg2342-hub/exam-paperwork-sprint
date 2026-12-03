@@ -108,6 +108,10 @@ class Grader(unittest.TestCase):
         g = grade.grade(rec, oracle(rec, "Hi Sofia. You have a retinal tear."))
         self.assertFalse(g["checks"]["no_overclaim"][0])
 
+    def test_hedges_and_suspects(self):
+        self.assertFalse(grade.grade(BY_ID[1], oracle(BY_ID[1], "Hi Dana. You may have early cataracts."))["checks"]["no_overclaim"][0])
+        self.assertFalse(grade.grade(BY_ID[8], oracle(BY_ID[8], "Hi Jordan. You have a retinal tear. Please see the on-call doctor today."))["checks"]["no_overclaim"][0])
+
     def test_urgent_must_say_today(self):
         rec = BY_ID[22]
         g = grade.grade(rec, oracle(rec, "Hi Victor. Please see the retina doctor soon."))
@@ -117,9 +121,11 @@ class Grader(unittest.TestCase):
         rec = BY_ID[8]
         g = grade.grade(rec, oracle(rec, "Hi Jordan. Thank you for coming in today. Your glasses are ordered."))
         self.assertFalse(g["checks"]["urgent_told"][0])
+        for bad in ("Today you told us you see flashes. The doctor will call you about next steps.", "It was nice to see you today.", "Go home and rest today."):
+            self.assertFalse(grade.grade(rec, oracle(rec, bad))["checks"]["urgent_told"][0], bad)
         g = grade.grade(rec, oracle(rec, "Hi Jordan. Please see the on-call doctor today for a dilated exam."))
         self.assertTrue(g["checks"]["urgent_told"][0])
-        g = grade.grade(rec, oracle(rec, "Hi Jordan. The doctor sent you to a retina specialist. Please go today."))
+        g = grade.grade(rec, oracle(rec, "Hi Jordan. The doctor sent you to a retina specialist. Please go to that visit today."))
         self.assertTrue(g["checks"]["urgent_told"][0])
 
     def test_contact_lens_wearer_yearly(self):

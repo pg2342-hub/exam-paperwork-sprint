@@ -22,8 +22,10 @@ EFFORT = os.environ.get("SPRINT_EFFORT", "low")
 POLICY = f"""Clinic policy
 - Recall: if the doctor's note gives an unconditional return interval (for example "RTC 3 mo" or "RTC 1 yr"), use it.
   Otherwise {rules.RECALL_AT_RISK_MONTHS} months for patients under 18, 65 or older, or with any of these in history or assessment:
-  {", ".join(sorted(rules.AT_RISK_CODES))}; else {rules.RECALL_ADULT_MONTHS} months. Due date = exam date plus the interval.
-- Prescription expiry: spectacle Rx {rules.SPECTACLE_RX_MONTHS} months from the exam date, contact lens Rx {rules.CONTACT_RX_MONTHS} months. Only for prescriptions actually issued.
+  {", ".join(sorted(rules.AT_RISK_CODES))}; else {rules.RECALL_ADULT_MONTHS} months. Due date = exam date plus the interval: same day of the month, or the last day of
+  the month when that day does not exist (August 31 plus 6 months is February 28).
+- Prescription expiry: spectacle Rx {rules.SPECTACLE_RX_MONTHS} months from the exam date, contact lens Rx {rules.CONTACT_RX_MONTHS} months, same month-end rule.
+  Only for prescriptions actually issued.
 - Lens order: only when a spectacle Rx was issued AND the patient wants new glasses. Copy the refraction exactly.
 - Doctor flags (codes): IOP_HIGH if IOP is above {rules.IOP_LIMIT} mmHg in either eye; RETINA_URGENT if the note reports new flashes,
   new floaters or a curtain or shadow over vision (urgent, same day); DILATION_DECLINED if the doctor recommended dilation and the

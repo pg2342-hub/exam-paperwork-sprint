@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "exam_date": "2026-11-03",
+  "exam_date": "2026-11-02",
   "patient": {
    "name": "Dana Whitfield",
    "age": 34,
@@ -41,7 +41,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-03",
+    "spectacle": "2028-11-02",
     "contact": null
    },
    "lens_order": true
@@ -49,7 +49,7 @@
  },
  {
   "id": 2,
-  "exam_date": "2026-11-05",
+  "exam_date": "2026-10-31",
   "patient": {
    "name": "Marco Ilves",
    "age": 27,
@@ -88,7 +88,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-05",
+    "spectacle": "2028-10-31",
     "contact": null
    },
    "lens_order": false
@@ -96,7 +96,7 @@
  },
  {
   "id": 3,
-  "exam_date": "2026-11-09",
+  "exam_date": "2026-11-30",
   "patient": {
    "name": "Renee Okafor",
    "age": 52,
@@ -136,7 +136,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-09",
+    "spectacle": "2028-11-30",
     "contact": null
    },
    "lens_order": true
@@ -144,7 +144,7 @@
  },
  {
   "id": 4,
-  "exam_date": "2026-11-12",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Walter Brennan",
    "age": 68,
@@ -184,7 +184,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-12",
+    "spectacle": "2028-12-31",
     "contact": null
    },
    "lens_order": true
@@ -242,7 +242,7 @@
  },
  {
   "id": 6,
-  "exam_date": "2026-11-02",
+  "exam_date": "2026-11-29",
   "patient": {
    "name": "Tomas Reyes",
    "age": 39,
@@ -284,7 +284,7 @@
    "doctor_return_months": 3,
    "recall_months": 3,
    "rx_expiry": {
-    "spectacle": "2028-11-02",
+    "spectacle": "2028-11-29",
     "contact": null
    },
    "lens_order": true
@@ -292,7 +292,7 @@
  },
  {
   "id": 7,
-  "exam_date": "2026-11-03",
+  "exam_date": "2026-08-31",
   "patient": {
    "name": "Helen Strauss",
    "age": 58,
@@ -334,7 +334,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-03",
+    "spectacle": "2028-08-31",
     "contact": null
    },
    "lens_order": true
@@ -342,7 +342,7 @@
  },
  {
   "id": 8,
-  "exam_date": "2026-11-05",
+  "exam_date": "2026-11-02",
   "patient": {
    "name": "Jordan Pike",
    "age": 31,
@@ -384,7 +384,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-05",
+    "spectacle": "2028-11-02",
     "contact": null
    },
    "lens_order": true
@@ -392,7 +392,7 @@
  },
  {
   "id": 9,
-  "exam_date": "2026-11-09",
+  "exam_date": "2026-10-31",
   "patient": {
    "name": "Aisha Grant",
    "age": 22,
@@ -442,15 +442,15 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-09",
-    "contact": "2027-11-09"
+    "spectacle": "2028-10-31",
+    "contact": "2027-10-31"
    },
    "lens_order": false
   }
  },
  {
   "id": 10,
-  "exam_date": "2026-11-12",
+  "exam_date": "2026-11-30",
   "patient": {
    "name": "Ben Kowalczyk",
    "age": 29,
@@ -487,14 +487,14 @@
    "recall_months": 24,
    "rx_expiry": {
     "spectacle": null,
-    "contact": "2027-11-12"
+    "contact": "2027-11-30"
    },
    "lens_order": false
   }
  },
  {
   "id": 11,
-  "exam_date": "2026-11-16",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Grace Liu",
    "age": 41,
@@ -527,7 +527,7 @@
  },
  {
   "id": 12,
-  "exam_date": "2026-11-02",
+  "exam_date": "2026-11-16",
   "patient": {
    "name": "Leo Martins",
    "age": 8,
@@ -566,7 +566,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-02",
+    "spectacle": "2028-11-16",
     "contact": null
    },
    "lens_order": true
@@ -574,7 +574,7 @@
  },
  {
   "id": 13,
-  "exam_date": "2026-11-03",
+  "exam_date": "2026-11-29",
   "patient": {
    "name": "Maya Holloway",
    "age": 15,
@@ -613,7 +613,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-03",
+    "spectacle": "2028-11-29",
     "contact": null
    },
    "lens_order": true
@@ -621,7 +621,7 @@
  },
  {
   "id": 14,
-  "exam_date": "2026-11-05",
+  "exam_date": "2026-08-31",
   "patient": {
    "name": "Curtis Bell",
    "age": 47,
@@ -663,7 +663,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-05",
+    "spectacle": "2028-08-31",
     "contact": null
    },
    "lens_order": true
@@ -671,7 +671,7 @@
  },
  {
   "id": 15,
-  "exam_date": "2026-11-09",
+  "exam_date": "2026-11-02",
   "patient": {
    "name": "Sofia Brandt",
    "age": 36,
@@ -711,7 +711,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-09",
+    "spectacle": "2028-11-02",
     "contact": null
    },
    "lens_order": true
@@ -719,7 +719,7 @@
  },
  {
   "id": 16,
-  "exam_date": "2026-11-12",
+  "exam_date": "2026-10-31",
   "patient": {
    "name": "Ray Donnelly",
    "age": 63,
@@ -760,7 +760,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-12",
+    "spectacle": "2028-10-31",
     "contact": null
    },
    "lens_order": true
@@ -768,7 +768,7 @@
  },
  {
   "id": 17,
-  "exam_date": "2026-11-16",
+  "exam_date": "2026-11-30",
   "patient": {
    "name": "Evelyn Park",
    "age": 71,
@@ -813,7 +813,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-16",
+    "spectacle": "2028-11-30",
     "contact": null
    },
    "lens_order": true
@@ -821,7 +821,7 @@
  },
  {
   "id": 18,
-  "exam_date": "2026-11-02",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Nate Ferreira",
    "age": 33,
@@ -860,7 +860,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-02",
+    "spectacle": "2028-12-31",
     "contact": null
    },
    "lens_order": true
@@ -868,7 +868,7 @@
  },
  {
   "id": 19,
-  "exam_date": "2026-11-03",
+  "exam_date": "2026-08-31",
   "patient": {
    "name": "Lauren Choi",
    "age": 44,
@@ -909,7 +909,7 @@
    "doctor_return_months": 6,
    "recall_months": 6,
    "rx_expiry": {
-    "spectacle": "2028-11-03",
+    "spectacle": "2028-08-31",
     "contact": null
    },
    "lens_order": true
@@ -917,7 +917,7 @@
  },
  {
   "id": 20,
-  "exam_date": "2026-11-05",
+  "exam_date": "2026-11-29",
   "patient": {
    "name": "Omar Haddad",
    "age": 26,
@@ -956,7 +956,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-05",
+    "spectacle": "2028-11-29",
     "contact": null
    },
    "lens_order": true
@@ -964,7 +964,7 @@
  },
  {
   "id": 21,
-  "exam_date": "2026-11-09",
+  "exam_date": "2026-08-31",
   "patient": {
    "name": "Ingrid Sole",
    "age": 55,
@@ -1004,7 +1004,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-09",
+    "spectacle": "2028-08-31",
     "contact": null
    },
    "lens_order": true
@@ -1012,7 +1012,7 @@
  },
  {
   "id": 22,
-  "exam_date": "2026-11-12",
+  "exam_date": "2026-11-02",
   "patient": {
    "name": "Victor Amos",
    "age": 49,
@@ -1034,6 +1034,7 @@
   "truth": {
    "tests": "urgent, no Rx",
    "flags": [
+    "REFERRAL_ORDERED",
     "RETINA_URGENT"
    ],
    "doctor_return_months": null,
@@ -1047,7 +1048,7 @@
  },
  {
   "id": 23,
-  "exam_date": "2026-11-16",
+  "exam_date": "2026-10-31",
   "patient": {
    "name": "Chloe Barrett",
    "age": 38,
@@ -1097,15 +1098,15 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-16",
-    "contact": "2027-11-16"
+    "spectacle": "2028-10-31",
+    "contact": "2027-10-31"
    },
    "lens_order": true
   }
  },
  {
   "id": 24,
-  "exam_date": "2026-11-02",
+  "exam_date": "2026-11-30",
   "patient": {
    "name": "Gerald Moss",
    "age": 66,
@@ -1145,7 +1146,7 @@
    "doctor_return_months": null,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-02",
+    "spectacle": "2028-11-30",
     "contact": null
    },
    "lens_order": false
@@ -1153,7 +1154,7 @@
  },
  {
   "id": 25,
-  "exam_date": "2026-11-03",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Hana Sato",
    "age": 30,
@@ -1193,7 +1194,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-03",
+    "spectacle": "2028-12-31",
     "contact": null
    },
    "lens_order": true
@@ -1201,7 +1202,7 @@
  },
  {
   "id": 26,
-  "exam_date": "2026-11-05",
+  "exam_date": "2026-11-16",
   "patient": {
    "name": "Paul Ortega",
    "age": 42,
@@ -1240,7 +1241,7 @@
    "doctor_return_months": 12,
    "recall_months": 12,
    "rx_expiry": {
-    "spectacle": "2028-11-05",
+    "spectacle": "2028-11-16",
     "contact": null
    },
    "lens_order": true
@@ -1248,7 +1249,7 @@
  },
  {
   "id": 27,
-  "exam_date": "2026-11-09",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Diane Kessler",
    "age": 60,
@@ -1293,7 +1294,7 @@
    "doctor_return_months": 6,
    "recall_months": 6,
    "rx_expiry": {
-    "spectacle": "2028-11-09",
+    "spectacle": "2028-12-31",
     "contact": null
    },
    "lens_order": true
@@ -1301,7 +1302,7 @@
  },
  {
   "id": 28,
-  "exam_date": "2026-11-12",
+  "exam_date": "2026-08-31",
   "patient": {
    "name": "Sam Whitley",
    "age": 19,
@@ -1340,7 +1341,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-12",
+    "spectacle": "2028-08-31",
     "contact": null
    },
    "lens_order": true
@@ -1348,7 +1349,7 @@
  },
  {
   "id": 29,
-  "exam_date": "2026-11-16",
+  "exam_date": "2026-12-31",
   "patient": {
    "name": "Marion Tate",
    "age": 57,
@@ -1391,7 +1392,7 @@
    "doctor_return_months": 2,
    "recall_months": 2,
    "rx_expiry": {
-    "spectacle": "2028-11-16",
+    "spectacle": "2028-12-31",
     "contact": null
    },
    "lens_order": true
@@ -1399,7 +1400,7 @@
  },
  {
   "id": 30,
-  "exam_date": "2026-11-02",
+  "exam_date": "2026-10-31",
   "patient": {
    "name": "Kevin Abara",
    "age": 50,
@@ -1439,7 +1440,7 @@
    "doctor_return_months": null,
    "recall_months": 24,
    "rx_expiry": {
-    "spectacle": "2028-11-02",
+    "spectacle": "2028-10-31",
     "contact": null
    },
    "lens_order": true

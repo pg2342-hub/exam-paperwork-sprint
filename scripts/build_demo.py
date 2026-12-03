@@ -96,6 +96,26 @@ def verdict_rows(res: dict) -> str:
     return "\n".join(rows)
 
 
+PRICE_PER_MTOK = {"claude-opus-5-5": (4.0, 20.0)}  # input, output; anthropic.com pricing
+
+
+def cost_table(res: dict) -> str:
+    pin, pout = PRICE_PER_MTOK.get(res["model"], (0.0, 0.0))
+    rows = []
+    for setup, data in res["setups"].items():
+        metas = [c["meta"] for r in data["runs"] for c in r["cases"] if c.get("meta")]
+        if not metas:
+            continue
+        lat = sorted(m["latency_s"] for m in metas)
+        tin = sum(m["input_tokens"] for m in metas) / len(metas)
+        tout = sum(m["output_tokens"] for m in metas) / len(metas)
+        cents = (tin * pin + tout * pout) / 1e6 * 100
+        rows.append(f'<tr><td>{esc(LABEL[setup][0])}</td><td class="num">{tin:,.0f}</td><td class="num">{tout:,.0f}</td>'
+                    f'<td class="num">{cents:.2f}</td><td class="num">{lat[len(lat) // 2]:.1f}</td></tr>')
+    return ('<table class="checks"><thead><tr><th>Per record, all runs</th><th class="num">Tokens in</th><th class="num">Tokens out</th>'
+            f'<th class="num">Cents</th><th class="num">Median seconds</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+
+
 def check_table(res: dict) -> str:
     setups = list(res["setups"])
     head = "".join(f'<th class="num">{esc(LABEL[s][0])}</th>' for s in setups)
@@ -176,6 +196,8 @@ def build() -> str:
   <h2 id="checks">Where the misses were</h2>
   <p class="note">A record passes only if all seven checks pass. Checks marked with a square are critical: a miss there reaches a lab, a doctor's worklist, or a patient.</p>
   <div class="scroll">{check_table(res)}</div>
+  <p class="note">Model cost at list price and time per record. Tokens out include the model's thinking.</p>
+  <div class="scroll">{cost_table(res)}</div>
 
   <h2 id="detail">Every record</h2>
   <div class="seg which" role="radiogroup" aria-label="Which setup">

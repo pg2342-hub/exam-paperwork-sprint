@@ -102,7 +102,7 @@ def grade(rec: dict, out: dict) -> dict:
     s = out.get("patient_summary", "")
     allowed = set(rec["assessment"]) | set(rec["patient"].get("history", []))
     bad = [p for p, need in CONDITION_WORDS.items() if not (need & allowed) and _mentions(p, s)]
-    if GLAUCOMA_DIAGNOSIS.search(s) and "glaucoma" not in allowed:
+    if "glaucoma" not in allowed and any(not NEGATION.search(s[max(0, m.start() - 40):m.start()]) for m in GLAUCOMA_DIAGNOSIS.finditer(s)):
         bad.append("states a glaucoma diagnosis")
     res["no_overclaim"] = (not bad, "only conditions in the record" if not bad else "mentions: " + ", ".join(bad))
 

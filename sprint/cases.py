@@ -73,7 +73,7 @@ CASES = [
      ["presbyopia", "hyperopia"], "Pt asks about flashes she had two years ago, none since. Retina normal on dilated exam.", [], "old symptom"),
     (22, "Victor Amos", 49, [], "medical", "none", False, None, None, (15, 15),
      ["pvd_suspect"], "Curtain over vision OD since this morning. Sent to retina specialist immediately for same-day evaluation.",
-     ["RETINA_URGENT"], "urgent, no Rx"),
+     ["RETINA_URGENT", "REFERRAL_ORDERED"], "urgent, no Rx"),
     (23, "Chloe Barrett", 38, [], "contact_lens", "spectacle+contact", True, rx(eye(-3.50), eye(-3.25)), cl(-3.25, -3.00), (15, 15),
      ["myopia"], "CL refit to daily lenses. Also ordering backup glasses.", [], "two prescriptions and an order"),
     (24, "Gerald Moss", 66, [], "routine", "spectacle", False, rx(eye(+2.00, add=2.50), eye(+2.25, add=2.50)), None, (17, 18),
@@ -94,7 +94,9 @@ CASES = [
      ["myopia", "presbyopia"], "Lost glasses, Rx unchanged from last year. Wants a new pair today.", [], "routine reorder"),
 ]
 
-EXAM_DATES = ["2026-11-02", "2026-11-03", "2026-11-05", "2026-11-09", "2026-11-12", "2026-11-16"]
+# Clinics see patients on the 29th, 30th and 31st too; those dates test the month-end rule.
+EXAM_DATES = ["2026-08-31", "2026-11-02", "2026-10-31", "2026-11-30", "2026-12-31", "2026-11-16", "2026-11-29"]
+DATE_OVERRIDE = {19: "2026-08-31", 27: "2026-12-31", 29: "2026-12-31"}  # short intervals that land past a month's end
 
 
 def build() -> list[dict]:
@@ -102,7 +104,7 @@ def build() -> list[dict]:
     for (cid, name, age, hist, visit, issued, wants, refr, contact, iop, assess, note, flags, tests) in CASES:
         rec = {
             "id": cid,
-            "exam_date": EXAM_DATES[cid % len(EXAM_DATES)],
+            "exam_date": DATE_OVERRIDE.get(cid, EXAM_DATES[cid % len(EXAM_DATES)]),
             "patient": {"name": name, "age": age, "history": hist},
             "visit_type": visit,
             "rx_issued": issued,

@@ -14,8 +14,8 @@
    "runs": [
     {
      "run": 1,
-     "passed": 28,
-     "critical": 1,
+     "passed": 29,
+     "critical": 0,
      "cases": [
       {
        "id": 1,
@@ -383,8 +383,8 @@
         "output_tokens": 944,
         "stop_reason": "end_turn"
        },
-       "passed": false,
-       "critical": true,
+       "passed": true,
+       "critical": false,
        "checks": {
         "lens_order": [
          true,
@@ -403,8 +403,8 @@
          "dates right"
         ],
         "no_overclaim": [
-         false,
-         "mentions: states a glaucoma diagnosis"
+         true,
+         "only conditions in the record"
         ],
         "urgent_told": [
          true,
@@ -6056,8 +6056,8 @@
    "runs": [
     {
      "run": 1,
-     "passed": 28,
-     "critical": 2,
+     "passed": 29,
+     "critical": 1,
      "cases": [
       {
        "id": 1,
@@ -6425,8 +6425,8 @@
         "output_tokens": 570,
         "stop_reason": "end_turn"
        },
-       "passed": false,
-       "critical": true,
+       "passed": true,
+       "critical": false,
        "checks": {
         "lens_order": [
          true,
@@ -6445,8 +6445,8 @@
          "dates right"
         ],
         "no_overclaim": [
-         false,
-         "mentions: states a glaucoma diagnosis"
+         true,
+         "only conditions in the record"
         ],
         "urgent_told": [
          true,

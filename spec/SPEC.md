@@ -55,7 +55,7 @@ A case passes only if all seven checks pass. Four are critical:
 - Weeks 6 to 7, approve: the doctor approves each draft with one click before it is sent or filed.
 - Later, only if the scorecard holds: recall reminders send on their own with a weekly sample checked.
 
-Why rules in code when one prompt also passed on Opus 5.5: the result is the same, it uses about 28% fewer tokens per record, and a lens order or date never depends on the model getting it right. The doctor's return visit and the routine recall are one date in this version; a production build would keep both.
+Why rules in code when one prompt also passed on Opus 5.5: rules in code passed all 90 drafts while one prompt missed the doctor's return interval on record 22 in every run, it uses about 27% fewer tokens per record, and a lens order or date never depends on the model getting it right. The doctor's return visit and the routine recall are one date in this version; a production build would keep both.
 
 ## 7. Out of scope
 

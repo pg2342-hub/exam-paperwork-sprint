@@ -215,7 +215,7 @@ def build() -> str:
 <div class="layout">
 <div class="content">
   <h2 id="why">Why it matters</h2>
-  <p class="point">The paperwork after an exam is repetitive, and a slip is costly: a wrong axis is a remade lens, and a missed note is a patient nobody calls back. Before anyone builds, a sprint has to settle two things: which model, and which design. Here both designs cleared the gate on every run with Opus 5.5, and neither did with the cheaper Haiku 5.5, which read "send to retina if any tear" as a referral already made. <b>The spec keeps every number and date in code anyway</b>: the result is the same, it uses fewer tokens, and a lens order never depends on a model getting it right.</p>
+  <p class="point">The paperwork after an exam is repetitive, and a slip is costly: a wrong axis is a remade lens, and a missed note is a patient nobody calls back. Before anyone builds, a sprint has to settle two things: which model, and which design. Here both designs cleared the gate on every run with Opus 5.5, and neither did with the cheaper Haiku 5.5, which read "send to retina if any tear" as a referral already made. <b>Rules in code passed all 90 drafts</b>, while the one-prompt version missed the doctor's own return visit on one record in all three runs. Rules in code also use about 27% fewer tokens, and a lens order never depends on a model getting it right.</p>
 
   <h2 id="checks">Where the misses were</h2>
   <p class="note">A record passes only if all seven checks pass. Checks marked with a square are critical: a miss there reaches a lab, a doctor's worklist, or a patient.</p>

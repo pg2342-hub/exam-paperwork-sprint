@@ -96,6 +96,8 @@ class Grader(unittest.TestCase):
 
     def test_negated_glaucoma_diagnosis_ok(self):
         rec = BY_ID[6]
+        g = grade.grade(rec, oracle(rec, "Hi Tomas. Your doctor is checking whether you have glaucoma. Come back in 3 months."))
+        self.assertTrue(g["checks"]["no_overclaim"][0])
         g = grade.grade(rec, oracle(rec, "Hi Tomas. Your eye pressure was high. This does not mean you have glaucoma. Come back today if you have pain."))
         self.assertTrue(g["checks"]["no_overclaim"][0])
 

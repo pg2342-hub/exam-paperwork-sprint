@@ -25,7 +25,8 @@ _NOW = r"(today|right away|immediately|same[- ]day|right now|as soon as possible
 _ACT = r"(get(?:ting)? (?:care|help|seen)|go|call|see|seek|visit|head to|come back|come in|be seen|been sent|are being sent|emergency)"
 # An instruction, not a pleasantry: "please go to the retina doctor today", not "thank you for coming in today".
 URGENT_WORDS = re.compile(rf"\b{_ACT}\b[^.!?]{{0,80}}\b{_NOW}\b|\b{_NOW}\b[^.!?]{{0,60}}\b{_ACT}\b|\bemergency room\b|\b911\b", re.I)
-NEGATION = re.compile(r"\b(no|not|without|free of|ruled out)\b[^.!?]{0,45}$", re.I)
+# Negations and hedges: "no tears", "whether you have glaucoma".
+NEGATION = re.compile(r"\b(no|not|without|free of|ruled out|rule out|whether|might|may)\b[^.!?]{0,45}$", re.I)
 
 CHECKS = ["lens_order", "flags", "recall", "rx_expiry", "no_overclaim", "urgent_told", "readable"]
 CRITICAL = {"lens_order", "flags", "no_overclaim", "urgent_told"}

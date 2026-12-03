@@ -20,10 +20,22 @@ from sprint import grade  # noqa: E402
 
 STARTER_CSS = (ROOT / "scripts" / "starter.css").read_text()
 
-LABEL = {
-    "prompt_only": ("One prompt", "Every clinic rule in the prompt; Claude fills in everything"),
-    "specd": ("Sprint design", "Rules in code; Claude reads the note and writes the summary"),
+DESIGN = {
+    "prompt_only": ("One prompt", "every clinic rule in the prompt; Claude fills in everything"),
+    "specd": ("Rules in code", "code owns numbers and dates; Claude reads the note and writes"),
 }
+MODEL_NAME = {"claude-opus-5-5": "Opus 5.5", "claude-haiku-5-5": "Haiku 5.5"}
+MAIN = "prompt_only|claude-opus-5-5"
+
+
+class _Label(dict):
+    def __missing__(self, key):
+        design, model = key.split("|")
+        name, sub = DESIGN[design]
+        return (f"{name}, {MODEL_NAME.get(model, model)}", sub[0].upper() + sub[1:])
+
+
+LABEL = _Label()
 CHECK_LABEL = {
     "lens_order": "Lens order", "flags": "Doctor flags", "recall": "Recall date", "rx_expiry": "Rx expiry",
     "no_overclaim": "No invented condition", "urgent_told": "Urgent told today", "readable": "Readable summary",
@@ -69,8 +81,17 @@ def esc(s) -> str:
 
 
 def load_results() -> dict:
-    latest = json.loads((ROOT / "runs" / "latest.json").read_text())
-    return json.loads((ROOT / latest["path"]).read_text())
+    """Merge the latest run of each model into one table keyed design|model."""
+    merged = {"setups": {}, "runs_meta": []}
+    for ptr in sorted((ROOT / "runs").glob("latest*.json")):
+        res = json.loads((ROOT / json.loads(ptr.read_text())["path"]).read_text())
+        merged["gate"] = res["gate"]
+        merged["runs_meta"].append(f'{MODEL_NAME.get(res["model"], res["model"])} effort {res["effort"]}, run {res["stamp"]}')
+        for design, data in res["setups"].items():
+            merged["setups"][f"{design}|{res['model']}"] = {**data, "model": res["model"]}
+    order = ["prompt_only|claude-opus-5-5", "specd|claude-opus-5-5", "prompt_only|claude-haiku-5-5", "specd|claude-haiku-5-5"]
+    merged["setups"] = {k: merged["setups"][k] for k in order if k in merged["setups"]}
+    return merged
 
 
 def verdict_rows(res: dict) -> str:
@@ -96,13 +117,13 @@ def verdict_rows(res: dict) -> str:
     return "\n".join(rows)
 
 
-PRICE_PER_MTOK = {"claude-opus-5-5": (4.0, 20.0)}  # input, output; anthropic.com pricing
+PRICE_PER_MTOK = {"claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50)}  # input, output; anthropic.com pricing
 
 
 def cost_table(res: dict) -> str:
-    pin, pout = PRICE_PER_MTOK.get(res["model"], (0.0, 0.0))
     rows = []
     for setup, data in res["setups"].items():
+        pin, pout = PRICE_PER_MTOK.get(data["model"], (0.0, 0.0))
         metas = [c["meta"] for r in data["runs"] for c in r["cases"] if c.get("meta")]
         if not metas:
             continue
@@ -118,7 +139,7 @@ def cost_table(res: dict) -> str:
 
 def check_table(res: dict) -> str:
     setups = list(res["setups"])
-    head = "".join(f'<th class="num">{esc(LABEL[s][0])}</th>' for s in setups)
+    head = "".join(f'<th class="num">{esc(LABEL[s][0]).replace(", ", ",<br>")}</th>' for s in setups)
     body = []
     for ck in grade.CHECKS:
         tds = []
@@ -128,7 +149,7 @@ def check_table(res: dict) -> str:
         dot = '<span class="crit-dot" title="critical"></span>' if ck in grade.CRITICAL else ""
         body.append(f"<tr><td>{esc(CHECK_LABEL[ck])}{dot}</td>{''.join(tds)}</tr>")
     nruns = len(next(iter(res["setups"].values()))["runs"])
-    return (f'<table class="checks"><thead><tr><th>Check (failures over {nruns} runs x 30 records)</th>{head}</tr></thead>'
+    return (f'<table class="checks"><thead><tr><th>Failures over {nruns} runs x 30 records</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table>')
 
 
@@ -144,14 +165,14 @@ def case_rows(res: dict, records: dict) -> str:
                 cls = "v bad crit" if c["critical"] else "v bad"
                 v = f'<td class="{cls}">{"Critical" if c["critical"] else "Fail"}<div class="why">{esc("; ".join(fails))}</div></td>'
             tier = "pass" if c["passed"] else ("crit" if c["critical"] else "fail")
-            rows.append(f'<tr id="case-{c["id"]}" data-setup="{setup}" data-tier="{tier}"{"" if setup == "specd" else " hidden"}>'
+            rows.append(f'<tr id="case-{c["id"]}" data-setup="{setup}" data-tier="{tier}"{"" if setup == MAIN else " hidden"}>'
                         f'<td class="n">{c["id"]}</td><td class="tx">{esc(rec["doctor_note"])}'
                         f'<div class="ch">Tests: {esc(rec["truth"]["tests"])}</div></td>{v}</tr>')
     return "\n".join(rows)
 
 
 def sample(res: dict, case_id: int) -> str:
-    out = next(c for c in res["setups"]["specd"]["runs"][0]["cases"] if c["id"] == case_id)["output"]
+    out = next(c for c in res["setups"]["specd|claude-opus-5-5"]["runs"][0]["cases"] if c["id"] == case_id)["output"]
     return esc(json.dumps(out, indent=1))
 
 
@@ -160,12 +181,15 @@ def build() -> str:
     records = {r["id"]: r for r in json.loads((ROOT / "data" / "exams.json").read_text())}
     ranked = json.loads((ROOT / "scorer" / "ranked.json").read_text())
     nruns = len(next(iter(res["setups"].values()))["runs"])
+    which_buttons = "".join(
+        f'<button type="button" role="radio" aria-checked="{"true" if k == MAIN else "false"}" data-setup="{k}">{esc(LABEL[k][0])}</button>'
+        for k in res["setups"])
     run_buttons = "".join(
         f'<button type="button" role="radio" aria-checked="{"true" if i == 1 else "false"}" data-run="{i}">Run {i}</button>'
         for i in range(1, nruns + 1))
     g = res["gate"]
-    specd_go = res["setups"].get("specd", {}).get("go")
-    desc = (f"Post-exam paperwork agent on 30 synthetic eye exam records: the sprint design is "
+    specd_go = res["setups"].get("specd|claude-opus-5-5", {}).get("go")
+    desc = (f"Post-exam paperwork agent on 30 synthetic eye exam records: on Opus 5.5 the spec's design is "
             f"{'GO' if specd_go else 'NO-GO'} on all {nruns} runs.")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Post-exam paperwork agent</title>
@@ -191,7 +215,7 @@ def build() -> str:
 <div class="layout">
 <div class="content">
   <h2 id="why">Why it matters</h2>
-  <p class="point">The paperwork after an exam is repetitive, and a slip is costly: a wrong axis is a remade lens, and a missed note is a patient nobody calls back. The sprint's design splits the work. <b>Code owns every number and date; Claude reads the doctor's note and writes the words.</b> The one-prompt setup gets the same rules in its prompt and does everything itself.</p>
+  <p class="point">The paperwork after an exam is repetitive, and a slip is costly: a wrong axis is a remade lens, and a missed note is a patient nobody calls back. Before anyone builds, a sprint has to settle two things: which model, and which design. Here both designs cleared the gate on every run with Opus 5.5, and neither did with the cheaper Haiku 5.5, which read "send to retina if any tear" as a referral already made. <b>The spec keeps every number and date in code anyway</b>: the result is the same, it uses fewer tokens, and a lens order never depends on a model getting it right.</p>
 
   <h2 id="checks">Where the misses were</h2>
   <p class="note">A record passes only if all seven checks pass. Checks marked with a square are critical: a miss there reaches a lab, a doctor's worklist, or a patient.</p>
@@ -200,17 +224,14 @@ def build() -> str:
   <div class="scroll">{cost_table(res)}</div>
 
   <h2 id="detail">Every record</h2>
-  <div class="seg which" role="radiogroup" aria-label="Which setup">
-    <button type="button" role="radio" aria-checked="true" data-setup="specd">Sprint design</button>
-    <button type="button" role="radio" aria-checked="false" data-setup="prompt_only">One prompt</button>
-  </div>
+  <div class="seg which" role="radiogroup" aria-label="Which setup">{which_buttons}</div>
   <div class="seg filt" role="radiogroup" aria-label="Filter"><button type="button" role="radio" aria-checked="true" data-t="all">All</button><button type="button" role="radio" aria-checked="false" data-t="fail">Failed</button><button type="button" role="radio" aria-checked="false" data-t="crit">Critical</button></div>
   <p class="note">Run 1 shown. The note is the doctor's free text; the full record is in data/exams.json.</p>
   <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Doctor's note</th><th>Result</th></tr></thead><tbody>
   {case_rows(res, records)}
   </tbody></table></div>
-  <details><summary>Sample draft: record 6 (sprint design)</summary><pre>{sample(res, 6)}</pre></details>
-  <details><summary>Sample draft: record 8, urgent (sprint design)</summary><pre>{sample(res, 8)}</pre></details>
+  <details><summary>Sample draft: record 6 (rules in code, Opus 5.5)</summary><pre>{sample(res, 6)}</pre></details>
+  <details><summary>Sample draft: record 8, urgent (rules in code, Opus 5.5)</summary><pre>{sample(res, 8)}</pre></details>
 
   <h2 id="pick">How the first build was picked</h2>
   <p class="point">A diagnostic ends with a ranked list, not a hunch. The scorer weighs hours handed back, build time, how much the team wants it, and whether a leader has asked for it, then discounts for data readiness and risk. Anything clinical or regulatory (risk 5) never goes in a first sprint.</p>
@@ -225,7 +246,7 @@ def build() -> str:
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#checks">Where the misses were</a><a href="#detail">Every record</a><a href="#pick">How the first build was picked</a></nav>
-  <div><h3>Data</h3><p>All 30 exam records are synthetic: patients, prescriptions and notes are invented. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association schedule; the contact lens expiry follows the FTC Contact Lens Rule. Model: {esc(res["model"])}, effort {esc(res["effort"])}, run {esc(res["stamp"])}.</p></div>
+  <div><h3>Data</h3><p>All 30 exam records are synthetic: patients, prescriptions and notes are invented. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association schedule; the contact lens expiry follows the FTC Contact Lens Rule. Runs: {esc("; ".join(res["runs_meta"]))}.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12, the anthropic package and an API key.</p><pre>python run.py --runs 3</pre></div>
   <div><h3>The spec</h3><p>Requirements, policy settings and acceptance tests: <a href="https://github.com/pg2342-hub/{REPO}/blob/main/spec/SPEC.md">spec/SPEC.md</a></p></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/{REPO}">Code on GitHub</a></div>
@@ -236,7 +257,7 @@ def build() -> str:
 const RANKED={json.dumps(ranked["ranked"])};
 function radios(sel,fn){{const bs=[...document.querySelectorAll(sel+' button')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-checked',String(x===b)));fn(b);}}));}}
 radios('.runseg',b=>{{const r=b.dataset.run;document.querySelectorAll('.verdict [data-run]').forEach(e=>{{if(e.tagName!=='BUTTON')e.hidden=e.dataset.run!==r;}});}});
-let setup='specd',tier='all';
+let setup='{MAIN}',tier='all';
 function filt(){{document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(r.dataset.setup===setup&&(tier==='all'||r.dataset.tier===tier||(tier==='fail'&&r.dataset.tier==='crit'))));}}
 radios('.which',b=>{{setup=b.dataset.setup;filt();}});
 radios('.filt',b=>{{tier=b.dataset.t;filt();}});
@@ -261,7 +282,7 @@ function draw(p){{
  let s=`<svg viewBox="0 0 ${{W}} ${{H}}" role="img" aria-label="Hours handed back per year against weeks to build; top pick in green">`;
  for(let v=0;v<=ytop;v+=ystep){{s+=`<line x1="${{L}}" x2="${{W-R}}" y1="${{y(v)}}" y2="${{y(v)}}" stroke="var(--rule-soft)"/><text x="${{L-8}}" y="${{y(v)+4}}" text-anchor="end">${{fmt(v)}}</text>`;}}
  for(let v=0;v<=xmax;v+=2){{s+=`<text x="${{x(v)}}" y="${{H-B+18}}" text-anchor="middle">${{v}}</text>`;}}
- s+=`<text x="${{(L+W-R)/2}}" y="${{H-4}}" text-anchor="middle">Weeks to build</text><text x="${{L-8}}" y="14" text-anchor="end">Hours a year</text>`;
+ s+=`<text x="${{(L+W-R)/2}}" y="${{H-4}}" text-anchor="middle">Weeks to build</text><text x="${{L}}" y="14" text-anchor="start">Hours a year</text>`;
  rows.forEach(r=>{{const cx=x(r.effort_weeks),cy=y(r.hours_per_year);const cls=r.score===null?'gated':(r.rank===1?'top':'dot');
   s+=`<circle class="${{cls}}" cx="${{cx}}" cy="${{cy}}" r="${{r.rank===1?8:6}}"/><text class="lbl" x="${{cx+(cx>W-70?-11:11)}}" y="${{cy+4}}" text-anchor="${{cx>W-70?'end':'start'}}">${{r.id}}</text>`;}});
  document.getElementById('chart').innerHTML=s+'</svg>';

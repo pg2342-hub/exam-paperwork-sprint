@@ -1,1 +1,1 @@
-third live run: grader fixes, month-end dates
+cheaper model check model=claude-haiku-5-5

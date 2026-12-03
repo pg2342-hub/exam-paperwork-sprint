@@ -33,7 +33,7 @@ def main() -> int:
     args = ap.parse_args()
 
     records = json.loads((ROOT / "data" / "exams.json").read_text())
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ") + ("" if agent.MODEL == "claude-opus-5-5" else f"-{agent.MODEL}")
     result = {"stamp": stamp, "model": agent.MODEL, "effort": agent.EFFORT, "gate": GATE, "setups": {}}
     for setup in args.setups:
         runs = []
@@ -49,7 +49,8 @@ def main() -> int:
     out_dir = ROOT / "runs" / stamp
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.json").write_text(json.dumps(result, indent=1))
-    (ROOT / "runs" / "latest.json").write_text(json.dumps({"path": f"runs/{stamp}/results.json"}) + "\n")
+    pointer = "latest.json" if agent.MODEL == "claude-opus-5-5" else f"latest-{agent.MODEL}.json"
+    (ROOT / "runs" / pointer).write_text(json.dumps({"path": f"runs/{stamp}/results.json"}) + "\n")
     print(f"wrote runs/{stamp}/results.json")
     return 0
 

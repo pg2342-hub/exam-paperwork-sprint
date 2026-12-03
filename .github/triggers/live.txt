@@ -1,1 +1,1 @@
-contact lens recall fix model=claude-opus-5-5
+contact lens recall fix model=claude-haiku-5-5

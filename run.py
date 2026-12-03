@@ -29,7 +29,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--setups", nargs="+", default=list(agent.SETUPS))
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
 
     records = json.loads((ROOT / "data" / "exams.json").read_text())

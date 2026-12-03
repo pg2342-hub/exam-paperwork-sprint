@@ -74,7 +74,7 @@ def public_record(rec: dict) -> dict:
 def _call(system: str, user: str, schema: dict) -> tuple[dict, dict]:
     import anthropic
 
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(max_retries=10)
     t0 = time.time()
     resp = client.beta.messages.create(
         model=MODEL,

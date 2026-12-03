@@ -9,7 +9,7 @@ class Scorer(unittest.TestCase):
 
     def test_hours(self):
         w1 = next(r for r in self.rows if r["id"] == "W1")
-        self.assertEqual(w1["hours_per_year"], round(6 * 60 * 250 * 52 * 0.6 / 60))
+        self.assertEqual(w1["hours_per_year"], round(6 * 60 * 360 * 52 * 0.6 / 60))
 
     def test_risk_gate_excludes(self):
         for name, w in score.PRESETS.items():

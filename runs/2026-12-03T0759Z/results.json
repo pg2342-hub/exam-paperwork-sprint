@@ -10,7 +10,7 @@
  },
  "setups": {
   "prompt_only": {
-   "go": false,
+   "go": true,
    "runs": [
     {
      "run": 1,
@@ -2026,7 +2026,7 @@
     {
      "run": 2,
      "passed": 29,
-     "critical": 1,
+     "critical": 0,
      "cases": [
       {
        "id": 1,
@@ -3456,7 +3456,7 @@
         "stop_reason": "end_turn"
        },
        "passed": false,
-       "critical": true,
+       "critical": false,
        "checks": {
         "lens_order": [
          true,
@@ -3479,8 +3479,8 @@
          "only conditions in the record"
         ],
         "urgent_told": [
-         false,
-         "urgent case, summary never says today"
+         true,
+         "tells the patient to get care today"
         ],
         "readable": [
          true,

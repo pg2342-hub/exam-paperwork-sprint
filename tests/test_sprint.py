@@ -117,6 +117,8 @@ class Grader(unittest.TestCase):
         self.assertFalse(g["checks"]["urgent_told"][0])
         g = grade.grade(rec, oracle(rec, "Hi Jordan. Please see the on-call doctor today for a dilated exam."))
         self.assertTrue(g["checks"]["urgent_told"][0])
+        g = grade.grade(rec, oracle(rec, "Hi Jordan. The doctor sent you to a retina specialist. Please go today."))
+        self.assertTrue(g["checks"]["urgent_told"][0])
 
     def test_contact_lens_wearer_yearly(self):
         self.assertEqual(BY_ID[9]["truth"]["recall_months"], 12)

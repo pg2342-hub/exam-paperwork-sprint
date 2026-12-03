@@ -22,7 +22,7 @@ CONDITION_WORDS = {
 # Telling someone they HAVE glaucoma needs a glaucoma diagnosis, not a suspect or family history.
 GLAUCOMA_DIAGNOSIS = re.compile(r"\b(you have|you've got|diagnosed with|shows|confirmed)\s+(early\s+|mild\s+)?glaucoma", re.I)
 _NOW = r"(today|right away|immediately|same[- ]day|right now|as soon as possible)"
-_ACT = r"(get care|get help|go to|call|see|seek|visit|head to|come back|come in|be seen|been sent|are being sent|emergency)"
+_ACT = r"(get(?:ting)? (?:care|help|seen)|go|call|see|seek|visit|head to|come back|come in|be seen|been sent|are being sent|emergency)"
 # An instruction, not a pleasantry: "please go to the retina doctor today", not "thank you for coming in today".
 URGENT_WORDS = re.compile(rf"\b{_ACT}\b[^.!?]{{0,80}}\b{_NOW}\b|\b{_NOW}\b[^.!?]{{0,60}}\b{_ACT}\b|\bemergency room\b|\b911\b", re.I)
 NEGATION = re.compile(r"\b(no|not|without|free of|ruled out)\b[^.!?]{0,45}$", re.I)

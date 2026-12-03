@@ -246,7 +246,7 @@ def build() -> str:
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#checks">Where the misses were</a><a href="#detail">Every record</a><a href="#pick">How the first build was picked</a></nav>
-  <div><h3>Data</h3><p>All 30 exam records are synthetic: patients, prescriptions and notes are invented. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association schedule; the contact lens expiry follows the FTC Contact Lens Rule. Runs: {esc("; ".join(res["runs_meta"]))}.</p></div>
+  <div><h3>Data</h3><p>All 30 exam records are synthetic: patients, prescriptions and notes are invented. The prompt and grader were fixed after the first runs on these same records, so they are a development set, not a held-out test. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association schedule; the contact lens expiry follows the FTC Contact Lens Rule. Runs: {esc("; ".join(res["runs_meta"]))}.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12, the anthropic package and an API key.</p><pre>python run.py --runs 3</pre></div>
   <div><h3>The spec</h3><p>Requirements, policy settings and acceptance tests: <a href="https://github.com/pg2342-hub/{REPO}/blob/main/spec/SPEC.md">spec/SPEC.md</a></p></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/{REPO}">Code on GitHub</a></div>

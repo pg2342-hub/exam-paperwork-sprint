@@ -37,4 +37,4 @@ Live runs also run in GitHub Actions: push a change to `.github/triggers/live.tx
 
 ## Data
 
-Every patient, prescription and note is invented. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association's published schedule; contact lens expiry follows the FTC Contact Lens Rule; the spectacle expiry is a clinic setting.
+Every patient, prescription and note is invented. The policy and grader were tuned on these 30 records, so they are a development set; a real engagement adds a held-out set of the client's own records. The workflow inventory behind the scorer is illustrative. Recall defaults follow the American Optometric Association's published schedule; contact lens expiry follows the FTC Contact Lens Rule; the spectacle expiry is a clinic setting.
